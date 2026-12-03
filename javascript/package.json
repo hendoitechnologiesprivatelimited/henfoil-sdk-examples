@@ -1,0 +1,11 @@
+{
+  "name": "henfoil-sdk-examples-javascript",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@hendoi/henfoil": "0.1.8"
+  },
+  "scripts": {
+    "example:usage": "node examples/usage.mjs"
+  }
+}

@@ -1,0 +1,4 @@
+henfoil==0.3.8
+requests>=2.28
+matplotlib>=3.7
+pytest>=7.4
