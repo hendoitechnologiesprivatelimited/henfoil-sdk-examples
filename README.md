@@ -40,7 +40,7 @@ create a developer account, and issue an API key (`hfk_…`, `hflw_…`, etc.). 
 
 ## Verified Python methods
 
-`generate`, `predict`, `trust_summary`, `compare`, `usage`, `sdk_budget`, `job`, `cancel_job`
+`generate`, `predict`, `polar`, `trust_summary`, `compare`, `usage`, `sdk_budget`, `job`, `cancel_job`
 
 ## Live vs offline
 

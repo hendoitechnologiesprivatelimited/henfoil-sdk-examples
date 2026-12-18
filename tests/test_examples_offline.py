@@ -24,9 +24,9 @@ def test_example_predict_runs(mock_client):
     out = mod.main()
     assert isinstance(out, dict)
 
-def test_example_compare_runs(mock_client):
-    path = PY_EXAMPLES / "compare.py"
-    spec = importlib.util.spec_from_file_location("ex_compare", path)
+def test_example_polar_runs(mock_client):
+    path = PY_EXAMPLES / "polar.py"
+    spec = importlib.util.spec_from_file_location("ex_polar", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     out = mod.main()

@@ -15,7 +15,8 @@ async function main(): Promise<void> {
   const client = new Client({ apiKey: process.env.HENFOIL_API_KEY ?? "offline-mock-key" });
   let out: Record<string, unknown>;
   try {
-    out = (await (client as any).predict()) as Record<string, unknown>;
+    const section = await client.generate("2412", 81);
+    out = (await client.predict(section.coordinates as { x: number; y: number }[], { method: "viscous", re: 3e6, mach: 0, aoa: 4, ncrit: 9 })) as Record<string, unknown>;
   } catch (e) {
     const err = e as Error;
     out = { mock: true, method: "predict", message: err.message };

@@ -18,7 +18,7 @@ const client = new Client({ apiKey: process.env.HENFOIL_API_KEY || "offline-mock
 async function main() {
   let out;
   try {
-    out = await client.generate();
+    out = await client.generate("2412", 81);
   } catch (e) {
     out = { mock: true, method: "generate", message: String(e.message || e) };
   }
