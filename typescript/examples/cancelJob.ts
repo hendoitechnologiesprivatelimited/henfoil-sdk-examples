@@ -1,5 +1,5 @@
 /**
- * Problem: TypeScript example for `batch` (HENFOIL 0.1.8).
+ * Problem: TypeScript example for `cancelJob` (HENFOIL 0.4.1).
  * Screening only — not certification CFD/FEA.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -15,12 +15,12 @@ async function main(): Promise<void> {
   const client = new Client({ apiKey: process.env.HENFOIL_API_KEY ?? "offline-mock-key" });
   let out: Record<string, unknown>;
   try {
-    out = (await (client as any).batch()) as Record<string, unknown>;
+    out = (await (client as any).cancelJob()) as Record<string, unknown>;
   } catch (e) {
     const err = e as Error;
-    out = { mock: true, method: "batch", message: err.message };
+    out = { mock: true, method: "cancelJob", message: err.message };
   }
-  writeFileSync(join(RESULTS, "batch_ts.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "cancelJob_ts.json"), JSON.stringify(out, null, 2));
 }
 
 void main();

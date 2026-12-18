@@ -6,7 +6,7 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@hendoi/henfoil": "0.1.8"
+    "@hendoi/henfoil": "0.4.1"
   },
   "devDependencies": {
     "typescript": "^5.6.0",

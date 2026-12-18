@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@hendoi/henfoil": "0.1.8"
+    "@hendoi/henfoil": "0.4.1"
   },
   "scripts": {
     "example:usage": "node examples/usage.mjs"

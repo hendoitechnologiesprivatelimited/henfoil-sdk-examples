@@ -1,5 +1,5 @@
 /**
- * Problem: TypeScript example for `suiteMesh` (HENFOIL 0.1.8).
+ * Problem: TypeScript example for `job` (HENFOIL 0.4.1).
  * Screening only — not certification CFD/FEA.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -15,12 +15,12 @@ async function main(): Promise<void> {
   const client = new Client({ apiKey: process.env.HENFOIL_API_KEY ?? "offline-mock-key" });
   let out: Record<string, unknown>;
   try {
-    out = (await (client as any).suiteMesh()) as Record<string, unknown>;
+    out = (await (client as any).job()) as Record<string, unknown>;
   } catch (e) {
     const err = e as Error;
-    out = { mock: true, method: "suiteMesh", message: err.message };
+    out = { mock: true, method: "job", message: err.message };
   }
-  writeFileSync(join(RESULTS, "suite_mesh_ts.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "job_ts.json"), JSON.stringify(out, null, 2));
 }
 
 void main();

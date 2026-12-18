@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Example: trust_summary — HENFOIL SDK 0.3.8."""
+"""Example: trust_summary — HENFOIL SDK 0.4.1."""
 """
 Problem
     Demonstrate `trust_summary` for early screening workflows.
@@ -35,10 +35,9 @@ RESULTS.mkdir(parents=True, exist_ok=True)
 def main() -> dict:
     api_key = os.environ.get("HENFOIL_API_KEY", "offline-mock-key")
     client = Client(api_key=api_key)
-    gen = client.generate(code='naca4:2412', n=80)
-    coords = gen.get('coordinates', [])
-    polar = client.polar(coords, re=3e6, mach=0.1, aoa=(0.0, 4.0, 2.0))
-    out = trust_summary(polar)
+    coords = client.generate(code='naca4:2412', n=81).get('coordinates', [])
+    pred = client.predict(coords, method='panel', re=3.0e6, mach=0.0, aoa=4.0)
+    out = trust_summary(pred)
     (RESULTS / "trust_summary.json").write_text(json.dumps(out, indent=2, default=str))
     return out
 

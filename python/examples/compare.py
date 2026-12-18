@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Example: compare — HENFOIL SDK 0.3.8."""
+"""Example: compare — HENFOIL SDK 0.4.1."""
 """
 Problem
     Demonstrate `compare` for early screening workflows.
@@ -35,7 +35,11 @@ RESULTS.mkdir(parents=True, exist_ok=True)
 def main() -> dict:
     api_key = os.environ.get("HENFOIL_API_KEY", "offline-mock-key")
     client = Client(api_key=api_key)
-    out = client.compare({'candidates': [{'code': 'naca4:2412'}, {'code': 'naca4:4412'}]})
+    out = client.compare({
+        'airfoilA': {'code': 'naca4:2412'},
+        'airfoilB': {'code': 'naca4:4412'},
+        're': 3.0e6, 'mach': 0.0, 'aoaDeg': 4.0, 'method': 'panel',
+    })
     (RESULTS / "compare.json").write_text(json.dumps(out, indent=2, default=str))
     try:
         import matplotlib.pyplot as plt

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Example: sdk_budget — HENFOIL SDK 0.3.8."""
+"""Example: sdk_budget — HENFOIL SDK 0.4.1."""
 """
 Problem
     Demonstrate `sdk_budget` for early screening workflows.

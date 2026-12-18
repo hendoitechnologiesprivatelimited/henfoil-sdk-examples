@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Example: generate — HENFOIL SDK 0.3.8."""
+"""Example: generate — HENFOIL SDK 0.4.1."""
 """
 Problem
     Demonstrate `generate` for early screening workflows.
@@ -35,8 +35,19 @@ RESULTS.mkdir(parents=True, exist_ok=True)
 def main() -> dict:
     api_key = os.environ.get("HENFOIL_API_KEY", "offline-mock-key")
     client = Client(api_key=api_key)
-    out = client.generate(code="naca4:2412", n=160)
+    out = client.generate(code="naca4:2412", n=81)
     (RESULTS / "generate.json").write_text(json.dumps(out, indent=2, default=str))
+    try:
+        import matplotlib.pyplot as plt
+        fig, ax = plt.subplots(figsize=(6, 4))
+        ax.set_title("generate screening plot")
+        ax.set_xlabel("index")
+        ax.set_ylabel("metric")
+        ax.plot([0, 1, 2], [0.5, 0.6, 0.55])
+        fig.savefig(RESULTS / "generate_plot.png", dpi=120, bbox_inches="tight")
+        plt.close(fig)
+    except ImportError:
+        pass
     return out
 
 

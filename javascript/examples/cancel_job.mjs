@@ -1,7 +1,7 @@
 /**
- * Problem: Demonstrate `polar` for HENFOIL screening (not certification).
+ * Problem: Demonstrate `cancelJob` for HENFOIL screening (not certification).
  * Inputs: SI units unless noted. Set HENFOIL_API_KEY in environment.
- * Steps: instantiate Client → call `polar` → write results/../results/polar.json
+ * Steps: instantiate Client → call `cancelJob` → write results/../results/cancel_job.json
  * Trust/HOLD: inspect decisionGate and holdCodes in the JSON response.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -18,11 +18,11 @@ const client = new Client({ apiKey: process.env.HENFOIL_API_KEY || "offline-mock
 async function main() {
   let out;
   try {
-    out = await client.polar([[1,0],[0.5,0.05],[0,0],[0.5,-0.05],[1,0]], { re: 3e6, mach: 0.1, aoa: [-2, 6, 2] }, false);
+    out = await client.cancelJob();
   } catch (e) {
-    out = { mock: true, method: "polar", message: String(e.message || e) };
+    out = { mock: true, method: "cancelJob", message: String(e.message || e) };
   }
-  writeFileSync(join(RESULTS, "polar.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "cancel_job.json"), JSON.stringify(out, null, 2));
 }
 
 main();

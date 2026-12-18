@@ -1,7 +1,7 @@
 /**
- * Problem: Demonstrate `select` for HENFOIL screening (not certification).
+ * Problem: Demonstrate `predict` for HENFOIL screening (not certification).
  * Inputs: SI units unless noted. Set HENFOIL_API_KEY in environment.
- * Steps: instantiate Client → call `select` → write results/../results/select.json
+ * Steps: instantiate Client → call `predict` → write results/../results/predict.json
  * Trust/HOLD: inspect decisionGate and holdCodes in the JSON response.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -18,11 +18,11 @@ const client = new Client({ apiKey: process.env.HENFOIL_API_KEY || "offline-mock
 async function main() {
   let out;
   try {
-    out = await client.select();
+    out = await client.predict();
   } catch (e) {
-    out = { mock: true, method: "select", message: String(e.message || e) };
+    out = { mock: true, method: "predict", message: String(e.message || e) };
   }
-  writeFileSync(join(RESULTS, "select.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "predict.json"), JSON.stringify(out, null, 2));
 }
 
 main();

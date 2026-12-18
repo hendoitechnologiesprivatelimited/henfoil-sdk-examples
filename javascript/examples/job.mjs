@@ -1,7 +1,7 @@
 /**
- * Problem: Demonstrate `exportPolar` for HENFOIL screening (not certification).
+ * Problem: Demonstrate `job` for HENFOIL screening (not certification).
  * Inputs: SI units unless noted. Set HENFOIL_API_KEY in environment.
- * Steps: instantiate Client → call `exportPolar` → write results/../results/export_polar.json
+ * Steps: instantiate Client → call `job` → write results/../results/job.json
  * Trust/HOLD: inspect decisionGate and holdCodes in the JSON response.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -18,11 +18,11 @@ const client = new Client({ apiKey: process.env.HENFOIL_API_KEY || "offline-mock
 async function main() {
   let out;
   try {
-    out = await client.exportPolar();
+    out = await client.job();
   } catch (e) {
-    out = { mock: true, method: "exportPolar", message: String(e.message || e) };
+    out = { mock: true, method: "job", message: String(e.message || e) };
   }
-  writeFileSync(join(RESULTS, "export_polar.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "job.json"), JSON.stringify(out, null, 2));
 }
 
 main();

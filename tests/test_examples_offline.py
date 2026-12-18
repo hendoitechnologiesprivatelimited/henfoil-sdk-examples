@@ -16,9 +16,9 @@ def test_example_generate_runs(mock_client):
     out = mod.main()
     assert isinstance(out, dict)
 
-def test_example_polar_runs(mock_client):
-    path = PY_EXAMPLES / "polar.py"
-    spec = importlib.util.spec_from_file_location("ex_polar", path)
+def test_example_predict_runs(mock_client):
+    path = PY_EXAMPLES / "predict.py"
+    spec = importlib.util.spec_from_file_location("ex_predict", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     out = mod.main()

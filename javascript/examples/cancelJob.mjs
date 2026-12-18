@@ -1,7 +1,7 @@
 /**
- * Problem: Demonstrate `flowRans` for HENFOIL screening (not certification).
+ * Problem: Demonstrate `cancelJob` for HENFOIL screening (not certification).
  * Inputs: SI units unless noted. Set HENFOIL_API_KEY in environment.
- * Steps: instantiate Client → call `flowRans` → write results/../results/flow_rans.json
+ * Steps: instantiate Client → call `cancelJob` → write results/../results/cancelJob.json
  * Trust/HOLD: inspect decisionGate and holdCodes in the JSON response.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -18,11 +18,11 @@ const client = new Client({ apiKey: process.env.HENFOIL_API_KEY || "offline-mock
 async function main() {
   let out;
   try {
-    out = await client.flowRans();
+    out = await client.cancelJob();
   } catch (e) {
-    out = { mock: true, method: "flowRans", message: String(e.message || e) };
+    out = { mock: true, method: "cancelJob", message: String(e.message || e) };
   }
-  writeFileSync(join(RESULTS, "flow_rans.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "cancelJob.json"), JSON.stringify(out, null, 2));
 }
 
 main();

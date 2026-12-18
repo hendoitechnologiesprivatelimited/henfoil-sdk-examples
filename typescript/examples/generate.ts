@@ -1,5 +1,5 @@
 /**
- * Problem: TypeScript example for `generate` (HENFOIL 0.1.8).
+ * Problem: TypeScript example for `generate` (HENFOIL 0.4.1).
  * Screening only — not certification CFD/FEA.
  */
 import { writeFileSync, mkdirSync } from "node:fs";

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Example: select — HENFOIL SDK 0.3.8."""
+"""Example: cancel_job — HENFOIL SDK 0.4.1."""
 """
 Problem
-    Demonstrate `select` for early screening workflows.
+    Demonstrate `cancel_job` for early screening workflows.
 
 Inputs / units
     Geometry and flight parameters use SI unless noted (m, m/s, Pa, kg).
@@ -10,7 +10,7 @@ Inputs / units
 Run steps
     1. Load API key from environment (offline tests mock the HTTP layer).
     2. Build the request body in `main()`.
-    3. Invoke the verified SDK entry point for `select`.
+    3. Invoke the verified SDK entry point for `cancel_job`.
     4. Write JSON/CSV under `results/` and inspect Trust / HOLD.
 
 Interpret results
@@ -35,8 +35,8 @@ RESULTS.mkdir(parents=True, exist_ok=True)
 def main() -> dict:
     api_key = os.environ.get("HENFOIL_API_KEY", "offline-mock-key")
     client = Client(api_key=api_key)
-    out = client.select({'criteria': {'min_cl': 0.8}, 'pool': [{'code': 'naca4:2412'}]})
-    (RESULTS / "select.json").write_text(json.dumps(out, indent=2, default=str))
+    out = client.cancel_job(os.environ.get('HENFOIL_JOB_ID', 'job_demo'))
+    (RESULTS / "cancel_job.json").write_text(json.dumps(out, indent=2, default=str))
     return out
 
 

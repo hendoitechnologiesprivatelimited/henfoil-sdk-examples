@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Example: usage — HENFOIL SDK 0.3.8."""
+"""Example: usage — HENFOIL SDK 0.4.1."""
 """
 Problem
     Demonstrate `usage` for early screening workflows.
